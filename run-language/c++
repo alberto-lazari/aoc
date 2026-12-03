@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+if g++ -std=c++23 part-$1.cpp -o part-$1 &> compiler.log; then
+    ./part-$1
+else
+    cat compiler.log >&2
+fi
